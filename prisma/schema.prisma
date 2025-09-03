@@ -1,0 +1,35 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  USER
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+}
+
+model User {
+  id          String     @id @default(cuid())
+  fullName    String     // ФИО
+  dateOfBirth DateTime   // Дата рождения
+  email       String     @unique // Email - уникальное значение
+  password    String     // Пароль (хэшированный)
+  role        UserRole   @default(USER) // Роль - либо admin либо user
+  status      UserStatus @default(ACTIVE) // Статус пользователя - активный или нет
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@map("users")
+}
